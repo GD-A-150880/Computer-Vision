@@ -1,21 +1,27 @@
-# Train an Image Classifier and Serve It with TensorFlow Serving
+# Classify Fashion Images with CNNs
 
-Trains a model to classify Fashion-MNIST clothing images, then **deploys it as a REST API** with TensorFlow Serving, so other apps can send an image and get a prediction back.
+Classifies clothing images (T-shirts, trousers, shoes, bags and more) into **10 categories**, and compares how the number of convolutional layers affects accuracy.
+
+## Dataset
+[Fashion-MNIST](https://www.kaggle.com/zalando-research/fashionmnist) — 70,000 grayscale 28×28 images of clothing items in 10 classes.
+
+## Experiments
+| Notebook | Model | Test accuracy |
+|---|---|---|
+| `mnist_fashion_cnn_1convolution_layer.ipynb` | CNN with 1 convolution layer | **92.3%** |
+| `mnist_fashion_cnn_3convolution_layer.ipynb` | CNN with 3 convolution layers | 90.5% |
+| `mnist_fashion_cnn_4convolution_layer.ipynb` | CNN with 4 convolution layers | 90.5% |
+
+The simpler model did best here. On small 28×28 images, deeper networks don't automatically perform better without more tuning.
 
 ## How it works
-1. Loads Fashion-MNIST and trains a CNN with `tf.keras`.
-2. Saves the model in TensorFlow's SavedModel format.
-3. Installs and starts **TensorFlow Serving** in Colab.
-4. Sends test images to the model's REST endpoint as JSON and compares the predictions with the real labels.
-
-## Result
-**86.5% test accuracy**, served through a working REST API.
-
-## What this shows
-Taking a model beyond the notebook: saving, serving and calling it like a real production service.
+1. Loads the data and splits it into training, validation and test sets.
+2. Builds and trains the CNN with Keras.
+3. Plots accuracy and loss curves.
+4. Evaluates on the test set with a classification report (precision, recall, F1 for each class).
 
 ## Tools
-Python · TensorFlow · Keras · TensorFlow Serving · REST API · Google Colab
+Python · Keras · NumPy · pandas · Matplotlib · scikit-learn · Google Colab
 
 ## Run it
-Open `Train_and_serve_a_TensorFlow_model_with_TensorFlow_Serving.ipynb` in Google Colab and run the cells in order.
+Open any notebook in Google Colab. To download the dataset from Kaggle, upload your **own** `kaggle.json` (Kaggle → Settings → Create New Token).
